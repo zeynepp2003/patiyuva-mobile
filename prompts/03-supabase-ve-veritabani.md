@@ -184,21 +184,79 @@ ve DELETE izinlerini ayrı değerlendir.
 - Kullanıcı yalnızca kendi profilini güncelleyebilsin.
 - Kullanıcı kendi rolünü değiştiremesin.
 - Kullanıcı yalnızca kendi favorilerini yönetebilsin.
+- Kullanıcı yalnızca kendi uyumluluk profilini
+  oluşturabilsin, görüntüleyebilsin, güncelleyebilsin
+  ve silebilsin.
+- Kullanıcı görüntüleyebildiği hayvanların bakım
+  ihtiyaçlarını inceleyebilsin.
+- Barınak yöneticisi yalnızca kendi barınağındaki
+  hayvanların ihtiyaç bilgilerini yönetebilsin.
+- Uyumluluk profili güncellendiğinde updated_at
+  alanı otomatik güncellensin.
 - Kullanıcı yalnızca kendi başvurularını görebilsin.
 - Yönetici kendi barınağına ait başvuruları
   görüntüleyebilsin ve değerlendirebilsin.
 - Kullanıcı kendi başvurusunu onaylayamasın.
+- Kullanıcı yalnızca kendi adına başvuru oluşturabilsin.
+- Başvurular doğrudan güncellenemesin veya silinemesin.
+- Başvuru değerlendirme işlemleri yalnızca ilgili
+  PostgreSQL fonksiyonları üzerinden gerçekleştirilsin.
+- Kullanıcı kendi sahiplendirme kayıtlarını görebilsin.
+- Yönetici kendi barınağındaki sahiplendirme
+  kayıtlarını görüntüleyebilsin.
 - Gönüllü yalnızca üyesi olduğu barınağın uygun
   görevlerini üstlenebilsin.
+- Gönüllü üyesi olduğu barınaktaki müsait görevleri
+  ve kendi üstlendiği görevleri görüntüleyebilsin.
+- Barınak yöneticisi kendi barınağındaki görevleri
+  oluşturabilsin ve görüntüleyebilsin.
+- Yönetici yalnızca henüz üstlenilmemiş görevleri
+  düzenleyebilsin ve silebilsin.
+- Görev üstlenme ve tamamlama işlemleri yalnızca
+  ilgili PostgreSQL fonksiyonlarıyla gerçekleştirilsin.
 - Veteriner yalnızca görevli olduğu barınağın
   sağlık ve aşı kayıtlarını yönetebilsin.
+- Veteriner görevli olduğu barınaktaki hayvanların
+  sağlık ve aşı kayıtlarını görüntüleyebilsin.
+- Veteriner yalnızca kendi adına kayıt oluşturabilsin
+  ve kendi oluşturduğu kayıtları güncelleyebilsin.
+- Sağlık ve aşı geçmişinin korunması için kayıtların
+  doğrudan silinmesini engelle.
+- Giriş yapan kullanıcılar aşı türlerini
+  görüntüleyebilsin.
+- Sağlık ve aşı kayıtlarındaki hayvan ve veteriner
+  kimlikleri sonradan değiştirilemesin.
 - Yönetici yalnızca sorumlu olduğu barınağın
   verilerini yönetebilsin.
+- Giriş yapan kullanıcılar barınakları görüntüleyebilsin.
+- Kullanıcı kendi barınak üyeliklerini görebilsin.
+- Yönetici kendi barınağının üyelerini görüntüleyebilsin.
+- Kullanıcı kendisini doğrudan bir barınağa üye yapamasın.
+- Giriş yapan kullanıcılar hayvan türlerini ve
+  ırklarını görüntüleyebilsin.
+- Kullanıcılar sahiplenilebilir hayvanları görebilsin.
+- Barınak üyeleri kendi barınaklarındaki tüm
+  hayvanları görüntüleyebilsin.
+- Yalnızca barınak yöneticisi kendi barınağına
+  hayvan ekleyebilsin ve bilgilerini güncelleyebilsin.
+- Sahiplendirme durumu doğrudan değiştirilemesin.
+- Kullanıcılar yalnızca görüntüleme yetkisine sahip
+  oldukları hayvanların fotoğraflarını görebilsin.
+- Barınak yöneticisi yalnızca kendi barınağındaki
+  hayvanların fotoğraf kayıtlarını ekleyebilsin,
+  güncelleyebilsin ve silebilsin.
+- Kullanıcı yalnızca görüntüleyebildiği hayvanları
+  favorilerine ekleyebilsin.
 - Kullanıcı yalnızca kendi bildirimlerini okuyabilsin
   ve okundu olarak işaretleyebilsin.
-
+- Kullanıcı doğrudan bildirim oluşturamasın,
+  bildirim içeriğini değiştiremesin ve silemesin.
+- Bildirimler ilgili iş kuralları kapsamında
+  sistem tarafından oluşturulsun.
 Yetki kontrollerinde auth.uid() kullan.
-
+Tekrarlanan yetki kontrolleri için private şemasında
+is_shelter_member ve has_shelter_role isimli
+yardımcı fonksiyonlar oluştur.
 RLS politikalarıyla birlikte gerekli sütun ve
 fonksiyon izinlerini tanımla.
 
