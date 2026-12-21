@@ -110,6 +110,8 @@ kurallarını PostgreSQL kullanarak uygula.
 - Bir hayvana en fazla bir ana fotoğraf atanabilsin.
 - Aynı kullanıcı aynı barınağa iki kez eklenemesin.
 - Barınak kapasitesi sıfırdan büyük olsun.
+- Barınak kapasitesinin aşılması engellensin.
+- Sahiplendirilmiş hayvanlar kapasiteye dahil edilmesin.
 - Günlük bakım süresi 0 ile 1440 dakika arasında olsun.
 - Hayvanın doğum tarihi gelecekte olamasın.
 - Sonraki aşı tarihi uygulama tarihinden önce olamasın.
@@ -119,10 +121,14 @@ kurallarını PostgreSQL kullanarak uygula.
   değerleri kabul etsin.
 - Silme işlemlerinde geçmiş sağlık ve sahiplendirme
   kayıtları korunsun.
+- Yalnızca available durumundaki hayvanlara
+  sahiplendirme başvurusu yapılabilsin.
+- Yeni başvurular pending durumunda oluşturulsun.
 
-Hayvan kapasitesi kontrolü, başvuru onaylama ve
-görev üstlenme işlemlerinde eş zamanlı isteklerin
-veri tutarsızlığı oluşturmasını engelle.
+Barınak kapasitesi kontrolü, başvuru oluşturma,
+başvuru onaylama ve görev üstlenme işlemlerinde
+eş zamanlı isteklerin veri tutarsızlığı oluşturmasını
+engelle.
 
 Başvuru onaylama işlemini tek bir transaction içinde
 gerçekleştirecek PostgreSQL fonksiyonu oluştur.
@@ -130,6 +136,21 @@ gerçekleştirecek PostgreSQL fonksiyonu oluştur.
 Başvuru onaylandığında hayvanın durumunu güncelle,
 sahiplendirme kaydını oluştur, diğer bekleyen
 başvuruları reddet ve ilgili bildirimleri oluştur.
+
+Barınak yöneticisinin bekleyen bir başvuruyu
+reddedebilmesini sağla. Başvuru reddedildiğinde
+hayvanın durumunu değiştirmeden ilgili kullanıcıya
+bildirim oluştur.
+Gönüllülerin yalnızca üyesi oldukları barınağın
+uygun görevlerini üstlenebilmesini sağla.
+
+Bir görev aynı anda yalnızca bir gönüllü tarafından
+üstlenilebilsin.
+
+Gönüllü yalnızca kendi üstlendiği görevi tamamlayabilsin.
+Görev tamamlandığında durumunu completed olarak
+güncelle ve tamamlanma zamanını completed_at
+alanına kaydet.
 
 Yeni kullanıcı kaydı oluşturulduğunda profiles
 tablosuna varsayılan user rolü ile güvenli şekilde
