@@ -86,8 +86,12 @@ Doğrulama kuralları:
 - Yalnızca boşluk içeren değerleri kabul etme.
 - Ad soyad alanını kontrol et.
 - E-posta adresinin formatını kontrol et.
-- Telefon numarasının geçerli formatta
-  olmasını kontrol et.
+- Telefon numarası yalnızca rakamlardan oluşsun.
+- Telefon numarası 10 veya 11 haneli olsun.
+- Harf ve özel karakter içeren telefon
+  numaralarını reddet.
+- Telefon numarasının başındaki ve sonundaki
+  boşlukları doğrulamadan önce temizle.
 - Şehir alanının boş olmadığını kontrol et.
 - Şifre en az 8 karakter olsun.
 - Şifre ve şifre tekrarı aynı olsun.
@@ -268,6 +272,7 @@ Aşağıdaki durumları yönet.
 - errorMessage
 - currentProfile
 - currentRole
+- currentEmail
 
 Aşağıdaki işlemleri destekle.
 
@@ -277,6 +282,7 @@ Aşağıdaki işlemleri destekle.
 - signOut
 - updateProfile
 - clearError
+- getAvatarUrl
 
 Uygulama açıldığında mevcut oturumu kontrol et.
 
@@ -330,7 +336,38 @@ Ekran tasarımı:
 - Uygulama adı 28 boyutunda ve kalın yazı
 - Başlık altında Hoş geldin! metni
 - Yardımcı metinlerde AppColors.textSecondary
+Ekran yerleşiminde aşağıdaki kuralları uygula.
 
+- AppBar kullanma.
+- SafeArea içerisinde Center kullan.
+- Center içerisinde SingleChildScrollView kullan.
+- Yatay 24, dikey 32 birim iç boşluk bırak.
+- Form ve Column kullan.
+- Column için MainAxisSize.min kullan.
+- İçerik ekrana sığdığında dikey olarak ortalansın.
+
+Bileşenler arasındaki boşlukları aşağıdaki
+şekilde belirle.
+
+- Logo ile PatiYuva başlığı arasında 16 birim
+- PatiYuva ile Hoş geldin! arasında 8 birim
+- Hoş geldin! ile form arasında 32 birim
+- Form alanları arasında 16 birim
+- Form ile giriş butonu arasında 24 birim
+- Giriş butonu ile kayıt bağlantısı arasında 16 birim
+
+Hoş geldin! metninde 18 yazı boyutu kullan.
+
+Hata mesajını şifre alanının altında ve giriş
+butonunun üstünde göster.
+
+Hata mesajında AppColors.error rengini ve
+14 yazı boyutunu kullan.
+
+Hesabın yok mu? ve Kayıt Ol bileşenlerini
+ortalanmış Wrap içerisinde göster.
+
+Kayıt Ol bağlantısında TextButton kullan.
 Form alanları:
 
 - E-posta
@@ -389,6 +426,43 @@ Ekran özellikleri:
 - Pati temalı uygulama logosu
 - Hesap Oluştur başlığı
 - Form alanları arasında 16 birim boşluk
+AppBar kullanma.
+
+SafeArea içerisinde Center ve
+SingleChildScrollView kullan.
+
+Yatay 24, dikey 32 birim iç boşluk bırak.
+
+Form ve Column kullan.
+Column için MainAxisSize.min kullan.
+
+Giriş ekranındaki logo tasarımını aynen koru.
+
+- 100 x 100 boyutunda daire
+- AppColors.lightPink arka plan
+- Icons.pets ikonu
+- İkon boyutu 56
+- İkon rengi AppColors.primary
+
+Logo ile Hesap Oluştur başlığı arasında
+16 birim boşluk bırak.
+
+Hesap Oluştur başlığında aşağıdaki değerleri kullan.
+
+- Yazı boyutu 28
+- FontWeight.bold
+- AppColors.textPrimary
+
+Başlık ile ilk form alanı arasında 32 birim
+boşluk bırak.
+
+Son form alanı ile Kayıt Ol butonu arasında
+24 birim boşluk bırak.
+
+Kayıt Ol butonunun altında 16 birim boşluk bırak.
+
+Zaten hesabın var mı? ve Giriş Yap bileşenlerini
+ortalanmış Wrap içerisinde göster.
 
 Form alanlarını aşağıdaki sırayla oluştur.
 
@@ -429,7 +503,33 @@ Zaten hesabın var mı? Giriş Yap
 Giriş Yap kısmı tıklanabilir olsun.
 
 Başarılı kayıt işleminde e-posta doğrulaması
-gerekiyorsa kullanıcıyı bilgilendir.
+gerekiyorsa AlertDialog göster.
+
+Dialog tasarımı aşağıdaki şekilde olsun.
+
+- Arka plan AppColors.surface
+- Icons.mark_email_read_outlined ikonu
+- İkon boyutu 48
+- İkon rengi AppColors.primary
+- Başlık ve açıklama ortalanmış
+- barrierDismissible: false
+
+Başlık:
+
+E-postanı doğrula
+
+Açıklama:
+
+Kayıt işlemini tamamlamak için e-posta
+adresine gönderilen doğrulama bağlantısını
+kontrol et.
+
+TextButton kullanarak Tamam butonu oluştur.
+
+Tamam butonuna basıldığında pencereyi kapat
+ve kullanıcıyı giriş ekranına yönlendir.
+
+Bu bilgilendirme için SnackBar kullanma.
 
 Oturum oluşmuşsa rol bazlı yönlendirme yapısının
 devreye girmesini sağla.
@@ -462,12 +562,96 @@ eşleştirmelerine göre yönlendirme yap.
 - volunteer → VolunteerHomeScreen
 - veterinarian → VeterinarianHomeScreen
 - shelter_manager → ShelterManagerHomeScreen
+Ana ekran ve profil ekranında kullanıcı rollerini
+aşağıdaki Türkçe karşılıklarla göster.
+
+- user → Kullanıcı
+- volunteer → Gönüllü
+- veterinarian → Veteriner
+- shelter_manager → Barınak Yöneticisi
+
+Rol isimlerini bütün ekranlarda tutarlı kullan.
 
 Henüz geliştirilmeyen ana ekranlar için geçici
 ve sade ekranlar oluştur.
 
-Geçici ekranlarda rol bilgisi, profil ekranına
-erişim ve çıkış yapma seçeneği bulunsun.
+lib/screens/home/role_home_screen.dart dosyasında
+RoleHomeScreen isimli ortak bir bileşen oluştur.
+
+Bütün kullanıcı rollerinin geçici ana ekranlarında
+bu ortak bileşeni kullan.
+
+RoleHomeScreen aşağıdaki parametreleri alsın.
+
+- roleName
+- authProvider
+- onProfile
+
+Ana ekran tasarımında aşağıdaki kuralları uygula.
+
+- Scaffold kullan.
+- Arka plan rengi AppColors.background olsun.
+- AppBar kullanma.
+- SafeArea kullan.
+- İçeriği yatay ve dikey olarak ortala.
+- SingleChildScrollView kullan.
+- Her yönden 24 birim iç boşluk bırak.
+- Column içerisinde MainAxisSize.min kullan.
+
+Ekran bileşenlerini yukarıdan aşağıya aşağıdaki
+sırayla yerleştir.
+
+1. 100 x 100 boyutunda dairesel profil fotoğrafı.
+
+2. 20 birim dikey boşluk.
+
+3. PatiYuva başlığı.
+   - Yazı boyutu 28
+   - FontWeight.bold
+   - AppColors.textPrimary
+
+4. 12 birim dikey boşluk.
+
+5. Hoş geldin, {kullanıcının ad soyadı} metni.
+   - Yazı boyutu 18
+   - FontWeight.w600
+   - AppColors.textPrimary
+   - Metin ortalanmış olmalı.
+
+6. 12 birim dikey boşluk.
+
+7. Kullanıcı rolünü yuvarlatılmış bir etiket
+   içerisinde göster.
+   - Arka plan AppColors.lightSage
+   - Yazı rengi AppColors.primary
+   - FontWeight.w600
+   - Yatay iç boşluk 20
+   - Dikey iç boşluk 8
+   - Köşe yarıçapı 20
+   - Rol bilgisinin başına "Rol:" ekleme.
+
+8. 32 birim dikey boşluk.
+
+9. PrimaryButton kullanarak "Profilim" butonu oluştur.
+   Butona basıldığında profil ekranını aç.
+
+10. 16 birim dikey boşluk.
+
+11. SecondaryButton kullanarak "Çıkış Yap"
+    butonu oluştur.
+    Butona basıldığında AuthProvider üzerinden
+    oturumu kapat.
+
+Butonları ekranın altına sabitleme.
+Bütün bileşenleri aynı Column içerisinde tut.
+
+AuthProvider değişikliklerini ListenableBuilder
+ile takip et.
+
+İşlem devam ederken tekrarlanan işlemleri engelle.
+
+Hata oluştuğunda hata mesajını butonların
+altında AppColors.error renginde göster.
 
 İlgili modüllere ait iş kurallarını bu aşamada
 geliştirme.
@@ -519,35 +703,95 @@ ProfileScreen isimli StatefulWidget oluştur.
 
 Mevcut uygulama temasını kullan.
 
-Üst bölümde Profilim başlığını göster.
+Profil ekranının tasarımında aşağıdaki kuralları uygula.
 
-Profil bilgileri:
+- Scaffold kullan.
+- Arka plan AppColors.background olsun.
+- AppBar içerisinde "Profilim" başlığını göster.
+- Başlığı centerTitle: true ile ortala.
+- Sol üst köşede geri dönüş ikonu bulunsun.
+- SafeArea ve SingleChildScrollView kullan.
+- Yatay 24, dikey 20 birim iç boşluk bırak.
+- Form ve Column kullan.
 
-- Profil fotoğrafı
-- Ad soyad
-- E-posta
-- Telefon numarası
-- Şehir
-- Kullanıcı rolü
+Ekran bileşenlerini yukarıdan aşağıya aşağıdaki
+sırayla yerleştir.
 
-Profil fotoğrafını dairesel olarak göster.
+1. Profil fotoğrafı
 
-Fotoğraf bulunmadığında pati ikonu kullan.
+- 112 x 112 boyutunda dairesel olsun.
+- Yatay olarak ortalansın.
+- Fotoğraf bulunmadığında AppColors.lightPink
+  arka plan üzerinde Icons.pets göster.
+- Profil fotoğrafı ve kamera butonunu Stack
+  içerisinde oluştur.
+- Kamera butonunu Positioned kullanarak fotoğrafın
+  sağ alt köşesine yerleştir.
+- right: 0 ve bottom: 0 kullan.
+- Kamera butonu dairesel ve AppColors.primary
+  renginde olsun.
+- Icons.photo_camera_outlined kullan.
+- İkon boyutu 22 ve rengi AppColors.surface olsun.
+- Kamera butonuna basıldığında galeriden
+  fotoğraf seçilebilsin.
 
-E-posta ve kullanıcı rolü salt okunur olsun.
+2. 16 birim dikey boşluk.
 
-Aşağıdaki alanlar düzenlenebilsin.
+3. Kullanıcının kayıtlı ad soyad bilgisi.
 
-- Ad soyad
-- Telefon numarası
-- Şehir
-- Profil fotoğrafı
+- Yazı boyutu 22
+- FontWeight.bold
+- AppColors.textPrimary
+- Yatay olarak ortalanmış
 
-Form alanlarında AppTextField kullan.
+4. 8 birim dikey boşluk.
 
-Değişiklikleri Kaydet butonunda PrimaryButton kullan.
+5. Kullanıcı rolü etiketi.
 
-Çıkış Yap butonunda SecondaryButton kullan.
+- AppColors.lightSage arka plan
+- AppColors.primary yazı rengi
+- FontWeight.w600
+- Yatay iç boşluk 20
+- Dikey iç boşluk 8
+- Köşe yarıçapı 20
+
+Kullanıcı rolünü ayrı bir form alanı olarak
+gösterme. Yalnızca etiket içerisinde göster.
+
+6. 28 birim dikey boşluk.
+
+7. Aşağıdaki dört AppTextField bileşenini
+belirtilen sırayla oluştur.
+
+- Ad Soyad → Icons.person_outline
+- E-posta → Icons.email_outlined
+- Telefon Numarası → Icons.phone_outlined
+- Şehir → Icons.location_city_outlined
+
+Her alanın solunda ilgili prefixIcon bulunsun.
+
+Form alanları arasında 16 birim dikey boşluk bırak.
+
+E-posta alanında enabled: false kullan.
+
+8. Varsa hata mesajını AppColors.error renginde,
+14 yazı boyutunda ve ortalanmış olarak göster.
+
+9. 24 birim dikey boşluk.
+
+10. PrimaryButton ile "Değişiklikleri Kaydet"
+butonunu oluştur.
+
+11. 16 birim dikey boşluk.
+
+12. SecondaryButton ile "Çıkış Yap" butonunu oluştur.
+
+13. 16 birim dikey boşluk.
+
+Ad soyad, telefon numarası, şehir ve profil
+fotoğrafı düzenlenebilir olsun.
+
+E-posta ve kullanıcı rolü değiştirilemesin.
 
 Profil güncelleme işlemini AuthProvider üzerinden
 gerçekleştir.
@@ -571,10 +815,6 @@ Yüklenme ve hata durumlarını yönet.
 Profil fotoğrafı seçildiğinde ekranda önizlemesini göster.
 
 Fotoğraf seçimi de profil değişikliği olarak kabul edilsin.
-
-Ad soyad, telefon numarası, şehir veya profil
-fotoğrafında değişiklik yapılmadığı sürece
-Değişiklikleri Kaydet butonu pasif olsun.
 
 Kaydedilmemiş değişiklikler varken kullanıcı
 ekrandan ayrılmak istediğinde onay penceresi göster.
@@ -600,7 +840,38 @@ saklanmasını sağla.
 
 avatars isimli private bucket kullan.
 
-Dosya yolunu kullanıcı kimliğine göre oluştur.
+Dosya yolunu kullanıcı kimliğine ve zaman
+damgasına göre oluştur.
+
+Aşağıdaki dosya yolu formatını kullan.
+
+$userId/avatar_$timestamp.$extension
+
+Zaman damgası için
+DateTime.now().microsecondsSinceEpoch kullan.
+
+Her yeni profil fotoğrafı için benzersiz bir
+dosya adı oluştur.
+
+Mevcut fotoğrafın üzerine yazma.
+Dosya yükleme işleminde upsert: false kullan.
+
+Fotoğraf yüklemek için uploadBinary metodunu kullan.
+
+JPEG dosyaları için image/jpeg,
+PNG dosyaları için image/png MIME türünü kullan.
+
+Dosya formatını yalnızca uzantısına göre belirleme.
+Dosyanın başlangıç baytlarını kontrol ederek
+JPEG veya PNG olduğunu doğrula.
+
+Boş dosyaların yüklenmesini engelle.
+
+validateAvatar metodunu static olarak tanımla.
+
+Geçerli dosyalar için jpg veya png değerini döndür.
+Geçersiz dosyalarda açıklayıcı bir FormatException
+fırlat.
 
 Her kullanıcı yalnızca kendi klasöründeki profil
 fotoğraflarını yükleyebilsin, görüntüleyebilsin,
@@ -646,8 +917,53 @@ yükleme yapma.
 Fotoğraf yükleme işlemini yalnızca Değişiklikleri
 Kaydet butonuna basıldığında gerçekleştir.
 
-Yeni fotoğraf başarıyla yüklenip profil bilgileri
-güncellendikten sonra eski fotoğrafı sil.
+Profil fotoğrafı güncelleme işlemini aşağıdaki
+sırayla gerçekleştir.
+
+1. Oturum açmış kullanıcının kimliğini al.
+
+2. Yeni fotoğraf seçilmişse mevcut profil
+   fotoğrafının dosya yolunu sakla.
+
+3. Yeni fotoğrafı doğrula ve benzersiz bir
+   dosya adıyla Storage üzerine yükle.
+
+4. Profil bilgilerini ve yeni fotoğraf yolunu
+   tek bir veritabanı güncelleme işlemiyle kaydet.
+
+5. Veritabanı güncellemesi başarılı olduğunda
+   güncellenmiş UserProfile nesnesini oluştur.
+
+6. Eski fotoğrafın yolu mevcutsa ve yeni
+   fotoğrafın yolundan farklıysa eski dosyayı sil.
+
+7. Veritabanı güncellemesi PostgrestException
+   ile başarısız olursa yalnızca yeni yüklenen
+   fotoğrafı sil ve hatayı üst katmana ilet.
+
+8. Fotoğraf seçilmediğinde avatar_url alanını
+   güncelleme isteğine dahil etme.
+
+9. Eski fotoğrafın silinmesi sırasında oluşan
+   hata başarılı profil güncellemesini etkilemesin.
+
+Dosya silme işleminden önce dosya yolunun
+oturum açmış kullanıcıya ait olduğunu doğrula.
+
+Özel profil fotoğraflarını görüntülemek için
+createSignedUrl metodunu kullan.
+
+Geçici erişim bağlantısının geçerlilik süresini
+3600 saniye olarak belirle.
+
+Başarılı kayıt sonrasında AuthProvider içerisindeki
+profil bilgilerini ve fotoğraf bağlantısını güncelle.
+
+Profil ekranında ve ana ekranda güncel fotoğrafın
+görüntülenmesini sağla.
+
+Kullanıcı profil ekranından çıkıp tekrar girdiğinde
+kaydedilen fotoğraf görüntülenmeye devam etsin.
 
 İşlem başarısız olduğunda mevcut profil fotoğrafını
 koru ve kullanıcıya açıklayıcı bir hata mesajı göster.
@@ -670,49 +986,129 @@ Test dosyaları:
 - test/auth_provider_test.dart
 - test/auth_screens_test.dart
 
-Aşağıdaki senaryoları kontrol et.
+Aşağıda belirtilen test senaryolarını eksiksiz
+uygula.
+Her farklı senaryo için bağımsız bir test yaz.
 
-1. Geçerli e-posta kabul edilmelidir.
-2. Geçersiz e-posta reddedilmelidir.
-3. Boş e-posta reddedilmelidir.
-4. Yedi karakterli şifre reddedilmelidir.
-5. Sekiz karakterli geçerli şifre kabul edilmelidir.
-6. Eşleşmeyen şifreler reddedilmelidir.
-7. Boş ad soyad reddedilmelidir.
-8. Boş şehir reddedilmelidir.
-9. Geçersiz telefon numarası reddedilmelidir.
-10. Giriş ekranında gerekli alanlar görünmelidir.
-11. Kayıt ekranında altı form alanı bulunmalıdır.
-12. Giriş ekranından kayıt ekranına geçilebilmelidir.
-13. Hatalı girişte hata mesajı gösterilmelidir.
-14. Başarılı girişte profil bilgileri alınmalıdır.
-15. Oturumu olmayan kullanıcı giriş ekranına
-    yönlendirilmelidir.
-16. Geçerli oturumda rol bazlı yönlendirme
-    gerçekleştirilmelidir.
-17. Çıkış sonrasında giriş ekranı açılmalıdır.
-18. Profil bilgileri güncellenebilmelidir.
-19. Kullanıcı kendi rolünü değiştirememelidir.
-20. E-posta doğrulaması gereken kayıt işleminde
-    kullanıcı bilgilendirilmelidir.
-21. Profil bilgilerinde değişiklik yapılmadığında
-    kaydet butonu pasif olmalıdır.
-22. Profil bilgileri değiştirildiğinde kaydet
-    butonu aktif olmalıdır.
-23. Kaydedilmemiş değişikliklerle profil ekranından
-    ayrılırken kullanıcıdan onay alınmalıdır.
-24. Değişiklikler silindiğinde kayıtlı profil
-    bilgileri korunmalıdır.
-25. Geçersiz fotoğraf formatları reddedilmelidir.
-26. 5 MB üzerindeki fotoğraflar reddedilmelidir.
-27. Profil fotoğrafı bulunmadığında varsayılan
-    pati ikonu gösterilmelidir.
-28. Profil fotoğrafına dokunulduğunda profil
-    ekranı açılmalıdır.
-29. Fotoğraf seçildiğinde kaydetme işleminden
-    önce yükleme yapılmamalıdır.
-30. Bilinmeyen kullanıcı rollerinin korumalı
-    ekranlara erişimi engellenmelidir.
+Form doğrulama testleri
+
+test/validators_test.dart
+
+- Geçerli e-posta
+- Geçersiz e-posta
+- Boş e-posta
+- Null e-posta
+- Alan adı eksik e-posta
+- Yedi karakterli şifre
+- Sekiz karakterli şifre
+- Sekiz karakterden uzun şifre
+- Boş şifre
+- Yalnızca boşluk içeren şifre
+- Eşleşen şifreler
+- Eşleşmeyen şifreler
+- Boş şifre tekrarı
+- Geçerli ad soyad
+- Boş ad soyad
+- Yalnızca boşluk içeren ad soyad
+- Geçerli şehir
+- Boş şehir
+- Yalnızca boşluk içeren şehir
+- On haneli telefon numarası
+- On bir haneli telefon numarası
+- Dokuz haneli telefon numarası
+- On iki haneli telefon numarası
+- Harf içeren telefon numarası
+- Boş telefon numarası
+
+AuthProvider testleri
+
+test/auth_provider_test.dart
+
+- Oturum bulunmaması
+- Mevcut oturumda profil ve rol yüklenmesi
+- Profil yükleme hatasının yönetilmesi
+- Başarısız profil yüklemenin tekrar denenmesi
+- Oturum sona erdiğinde bilgilerin temizlenmesi
+- Başarılı girişte kullanıcı bilgilerinin alınması
+- Hatalı girişte Türkçe hata mesajı oluşturulması
+- Giriş tamamlandığında yüklenme durumunun kapanması
+- Aynı anda iki giriş işleminin engellenmesi
+- Hata mesajının temizlenmesi
+- Başarılı kayıtta oturum oluştuğunda profil yüklenmesi
+- E-posta doğrulaması gerektiğinde oturum açılmaması
+- Profil bilgilerinin güncellenmesi
+- Güncelleme sonrasında mevcut rolün korunması
+- Başarısız güncellemede eski bilgilerin korunması
+- Güncelleme sonrasında kullanıcı kimliğinin korunması
+- Geçersiz fotoğraf formatının reddedilmesi
+- 5 MB üzerindeki fotoğrafın reddedilmesi
+- Boş fotoğraf dosyasının reddedilmesi
+- JPEG dosya imzasının kabul edilmesi
+- PNG dosya imzasının kabul edilmesi
+- Fotoğraf yokken erişim bağlantısı oluşturulmaması
+- Kaydedilen fotoğraf yolunun profile yansıması
+- Çıkış sonrasında oturum bilgilerinin temizlenmesi
+
+Widget testleri
+
+test/auth_screens_test.dart
+
+- Oturum yokken giriş ekranının gösterilmesi
+- Boş bilgilerle giriş yapılmasının engellenmesi
+- Hatalı girişte hata mesajının gösterilmesi
+- Başarılı giriş sonrasında ana ekranın açılması
+- Giriş ekranından kayıt ekranına geçiş
+- Kayıt ekranında altı form alanının bulunması
+- Kayıt ekranından giriş ekranına dönüş
+- Geçersiz kayıt bilgilerinde istek gönderilmemesi
+- E-posta doğrulaması gerektiğinde bilgilendirme
+- user rolünün UserHomeScreen ekranına yönlendirilmesi
+- volunteer rolünün VolunteerHomeScreen ekranına
+  yönlendirilmesi
+- veterinarian rolünün VeterinarianHomeScreen
+  ekranına yönlendirilmesi
+- shelter_manager rolünün ShelterManagerHomeScreen
+  ekranına yönlendirilmesi
+- Bilinmeyen rolün korumalı ekranlara erişememesi
+- Çıkış sonrasında giriş ekranının gösterilmesi
+- Profil ekranında kullanıcı bilgilerinin gösterilmesi
+- E-postanın salt okunur olması ve rol seçimi bulunmaması
+- Değişiklik yokken kaydet butonunun pasif olması
+- Değişiklik yapıldığında kaydet butonunun aktif olması
+- Eski değer geri yazıldığında butonun pasif olması
+- Profil değişikliklerinin kaydedilmesi
+- Kaydedilmemiş değişikliklerde uyarı gösterilmesi
+- Düzenlemeye devam edildiğinde değişikliklerin korunması
+- Değişiklikler silindiğinde kayıtlı bilgilerin korunması
+- Fotoğraf bulunmadığında pati ikonunun gösterilmesi
+- Ana ekrandaki profil fotoğrafına dokunulduğunda
+  profil ekranının açılması
+- Fotoğraf seçildiğinde kaydetmeden yükleme yapılmaması
+
+Fotoğraf seçimi testlerinde gerçek cihaz galerisine
+bağımlılık oluşturma.
+
+ProfileScreen constructor üzerinden isteğe bağlı
+pickImage fonksiyonu alabilsin.
+
+Testlerde sahte fotoğraf seçme fonksiyonu kullan.
+
+Dört farklı kullanıcı rolünün yönlendirmesini
+birbirinden bağımsız test et.
+
+Aynı senaryoyu tekrar eden testler oluşturma.
+
+Beklenen minimum test dağılımı aşağıdaki gibi olsun.
+
+- Form doğrulama testleri 25
+- AuthProvider testleri 24
+- Kimlik doğrulama ve profil widget testleri 27
+- Önceki aşamalardan korunan testler 42
+
+Toplam en az 118 anlamlı test oluştur.
+
+Test sayısına ulaşmak amacıyla gereksiz veya
+aynı davranışı tekrarlayan testler yazma.
 Testlerde gerçek Supabase bağlantısı kullanma.
 
 Repository bağımlılıkları için sahte test
@@ -748,6 +1144,53 @@ PatiYuva uygulamasının renk paletini kullan.
 
 Kırık beyaz arka plan, pudra pembesi daire ve
 yeşil pati ikonu kullan.
+HTML, CSS ve JavaScript kodlarını aynı index.html
+dosyası içerisinde oluştur.
+
+Harici tasarım kütüphanesi kullanma.
+
+Sayfa tasarımında aşağıdaki değerleri kullan.
+
+- Sayfa arka planı #FFFAF7
+- Ana metin rengi #263D32
+- Ana yeşil renk #456B58
+- İkincil metin rengi #5F7066
+- Pudra pembesi #FCE8EE
+- Başarı rengi #38734D
+- Hata rengi #B3261E
+
+Sayfanın ortasında beyaz bir kart oluştur.
+
+- Maksimum genişlik 440px
+- Genişlik %100
+- Köşe yarıçapı 28px
+- İç boşluk 44px 28px
+- Kenarlık 1px solid #E5E7E5
+- Hafif gölge
+
+Kart içeriğini yatay olarak ortala.
+
+Bileşenleri aşağıdaki sırayla yerleştir.
+
+1. 100 x 100 piksel pudra pembesi daire
+2. Daire içerisinde 58px yeşil SVG pati ikonu
+3. 30px kalın PatiYuva başlığı
+4. 21px E-posta Doğrulama başlığı
+5. 16px açıklama metni
+6. E-posta Adresimi Doğrula butonu
+7. Yatay ayırıcı çizgi
+8. Her pati bir yuva hak eder. metni
+
+Doğrulama butonu tam genişlikte olsun.
+
+- Arka plan #456B58
+- Beyaz yazı
+- Yazı boyutu 16px
+- Köşe yarıçapı 16px
+- İç boşluk 17px
+
+480px ve altındaki ekranlar için responsive
+CSS kuralları oluştur.
 
 Başarılı doğrulama sonrasında kullanıcıya e-posta
 adresinin doğrulandığını ve mobil uygulamadan
@@ -781,7 +1224,54 @@ doğrulama servisine istek gönder.
 
 Yalnızca Supabase doğrulama işlemi başarılı
 olduğunda başarı mesajı göster.
+Doğrulama işlemini JavaScript fetch API ile
+gerçekleştir.
 
+Supabase /auth/v1/verify adresine POST
+isteği gönder.
+
+İstek gövdesinde token_hash ve type alanlarını
+kullan. type değeri email olsun.
+
+İstek başlığında Content-Type application/json
+ve apikey olarak publishable key kullan.
+
+credentials değerini omit, cache değerini
+no-store olarak belirle.
+
+Başarılı HTTP yanıtında result.user.email_confirmed_at
+alanının dolu olduğunu kontrol et.
+
+Bu alan bulunmuyorsa başarı mesajı gösterme.
+
+Aşağıdaki durumları ayrı ayrı yönet.
+
+- Başarılı doğrulama
+- Geçersiz bağlantı
+- Süresi dolmuş bağlantı
+- Doğrulama sonucunun alınamaması
+- İnternet bağlantısı hatası
+- Doğrulama parametresinin bulunmaması
+
+Doğrulama sırasında buton metni
+"Doğrulanıyor..." olsun.
+
+Başarılı doğrulamada aşağıdaki başlığı göster.
+
+"E-posta adresiniz doğrulandı!"
+
+Bağlantı hatasında "Tekrar Dene" butonunu göster.
+
+otp_expired hata kodunu özel olarak yönet.
+
+Token değerini okuduktan sonra history.replaceState
+kullanarak tarayıcının adres çubuğundan temizle.
+
+Başarılı doğrulama sonrasında bellekteki token
+değerini temizle.
+
+Token veya oturum bilgilerini localStorage,
+sessionStorage veya console içerisinde saklama.
 Bağlantı hatalarında tekrar deneme imkânı sun.
 
 Supabase publishable key kullan.
@@ -796,7 +1286,35 @@ Yalnızca web-confirmation klasörünün içeriğini
 yayımla.
 
 Yayımlama işlemi manuel olarak başlatılabilsin.
+GitHub Actions workflow yapılandırmasında
+aşağıdaki kuralları uygula.
 
+- workflow_dispatch tetikleyicisini kullan.
+- Otomatik push tetikleyicisi oluşturma.
+- Yalnızca main dalından yayımlamaya izin ver.
+- ubuntu-latest kullan.
+- Environment adı github-pages olsun.
+
+Gerekli izinleri aşağıdaki şekilde tanımla.
+
+- contents: read
+- pages: write
+- id-token: write
+
+Aşağıdaki GitHub Actions bileşenlerini kullan.
+
+- actions/checkout@v6
+- actions/configure-pages@v5
+- actions/upload-pages-artifact@v4
+- actions/deploy-pages@v4
+
+Artifact yolu ./web-confirmation olsun.
+
+Concurrency group değeri pages olsun.
+cancel-in-progress değeri false olsun.
+
+GitHub Pages yayımlama işlemini otomatik
+olarak gerçekleştirme.
 Flutter kaynak kodlarını ve diğer proje
 dosyalarını yayımlama kapsamına alma.
 ```
