@@ -1,10 +1,11 @@
-// P-1.1, P-1.3, P-3.5 - Uygulama başlangıcı ve Supabase bağlantısı
+// P-1.1, P-1.3, P-3.5, P-4.2 - Uygulama başlangıcı ve tema
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/supabase_config.dart';
 import 'screens/start_screen.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,7 +28,7 @@ class PatiYuvaApp extends StatelessWidget {
     return MaterialApp(
       title: 'PatiYuva',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true),
+      theme: AppTheme.lightTheme,
       home: const StartScreen(),
     );
   }
