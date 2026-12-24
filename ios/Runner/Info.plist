@@ -66,5 +66,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+<string>Profil fotoğrafınızı seçebilmeniz için fotoğraf galerisine erişim gereklidir.</string>
 </dict>
 </plist>
