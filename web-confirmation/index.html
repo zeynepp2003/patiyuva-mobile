@@ -1,0 +1,296 @@
+<!-- P-5.11 - E-posta doğrulama sonuç ekranı -->
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+
+    <title>PatiYuva | E-posta Doğrulama</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFAF7;
+            font-family: Arial, sans-serif;
+            padding: 24px;
+            color: #263D32;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            padding: 44px 28px;
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7E5;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(38, 61, 50, 0.06);
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background-color: #FCE8EE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 58px;
+            height: 58px;
+            fill: #456B58;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 30px;
+            color: #263D32;
+        }
+
+        h2 {
+            margin: 28px 0 12px;
+            font-size: 21px;
+            line-height: 1.4;
+            color: #456B58;
+        }
+
+        p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #5F7066;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 17px;
+            background-color: #456B58;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #385847;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .success {
+            color: #38734D;
+        }
+
+        .error {
+            color: #B3261E;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7E5;
+            font-size: 14px;
+            color: #5F7066;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 36px 22px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+
+        <div class="logo">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+                <ellipse cx="17" cy="39" rx="10" ry="13"
+                         transform="rotate(-25 17 39)" />
+
+                <ellipse cx="38" cy="22" rx="10" ry="13"
+                         transform="rotate(-10 38 22)" />
+
+                <ellipse cx="62" cy="22" rx="10" ry="13"
+                         transform="rotate(10 62 22)" />
+
+                <ellipse cx="83" cy="39" rx="10" ry="13"
+                         transform="rotate(25 83 39)" />
+
+                <path d="M50 43
+                         C39 43 34 54 26 63
+                         C15 76 22 90 37 86
+                         C46 83 54 83 63 86
+                         C78 90 85 76 74 63
+                         C66 54 61 43 50 43Z" />
+            </svg>
+        </div>
+
+        <h1>PatiYuva</h1>
+
+        <div aria-live="polite">
+            <h2 id="title">E-posta Doğrulama</h2>
+
+            <p id="message">
+                Hesabınızı doğrulamak için e-posta adresinize
+                gönderilen bağlantıyı kullanınız.
+            </p>
+        </div>
+
+        <button id="verifyButton" hidden>
+            E-posta Adresimi Doğrula
+        </button>
+
+        <p class="footer">
+            Her pati bir yuva hak eder.
+        </p>
+
+    </main>
+
+    <script>
+        const supabaseUrl =
+            "https://jggxecabbskbulfaryqu.supabase.co";
+
+        const publishableKey = "sb_publishable_XHeoN4IAxM_VTabtb7xSoA_22WrSn2P";
+
+        const title = document.getElementById("title");
+        const message = document.getElementById("message");
+        const button = document.getElementById("verifyButton");
+
+        const parameters = new URLSearchParams(
+            window.location.hash.substring(1)
+        );
+
+        let tokenHash = parameters.get("token_hash");
+
+        if (window.location.protocol.startsWith("http")) {
+            history.replaceState(
+                null,
+                "",
+                window.location.pathname
+            );
+        }
+
+        function showResult(heading, description, status) {
+            title.textContent = heading;
+            title.className = status;
+            message.textContent = description;
+            button.hidden = true;
+        }
+
+        if (tokenHash) {
+            message.textContent =
+                "Hesabınızı etkinleştirmek için aşağıdaki " +
+                "butona tıklayınız.";
+
+            button.hidden = false;
+        }
+
+        button.addEventListener("click", async () => {
+            if (!tokenHash || button.disabled) return;
+
+            button.disabled = true;
+            button.textContent = "Doğrulanıyor...";
+
+            try {
+                const response = await fetch(
+                    `${supabaseUrl}/auth/v1/verify`,
+                    {
+                        method: "POST",
+                        credentials: "omit",
+                        cache: "no-store",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "apikey": publishableKey
+                        },
+                        body: JSON.stringify({
+                            token_hash: tokenHash,
+                            type: "email"
+                        })
+                    }
+                );
+
+                if (response.ok) {
+                    const result = await response.json();
+
+                    if (!result.user?.email_confirmed_at) {
+                        showResult(
+                            "Doğrulama sonucu alınamadı",
+                            "Lütfen uygulamadan giriş yapmayı deneyiniz.",
+                            "error"
+                        );
+                        return;
+                    }
+
+                    tokenHash = null;
+
+                    showResult(
+                        "E-posta adresiniz doğrulandı!",
+                        "Hesabınız başarıyla etkinleştirildi. " +
+                        "Artık PatiYuva uygulamasına dönerek " +
+                        "giriş yapabilirsiniz.",
+                        "success"
+                    );
+
+                    return;
+                }
+
+                const error = await response.json();
+
+                if (error.error_code === "otp_expired") {
+                    showResult(
+                        "Bağlantı geçersiz veya süresi dolmuş",
+                        "Bu bağlantı daha önce kullanılmış " +
+                        "veya süresi dolmuş olabilir.",
+                        "error"
+                    );
+                    return;
+                }
+
+                showResult(
+                    "Doğrulama tamamlanamadı",
+                    "Lütfen doğrulama bağlantınızı kontrol ediniz.",
+                    "error"
+                );
+
+            } catch {
+                title.textContent = "Bağlantı kurulamadı";
+                title.className = "error";
+
+                message.textContent =
+                    "İnternet bağlantınızı kontrol ederek " +
+                    "tekrar deneyiniz.";
+
+                button.disabled = false;
+                button.textContent = "Tekrar Dene";
+            }
+        });
+    </script>
+</body>
+</html>
