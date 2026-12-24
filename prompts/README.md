@@ -3,6 +3,34 @@
 Bu klasör, PatiYuva uygulamasının geliştirilmesi sırasında
 yapay zekâya verilen promptları ve bu promptlara ait
 kabul kriterlerini içermektedir.
+## Proje Tanımı
+
+PatiYuva, hayvan barınaklarında bulunan hayvanların
+sahiplendirilmesi, bakım süreçlerinin yönetilmesi,
+gönüllü faaliyetlerinin koordinasyonu ve sağlık
+kayıtlarının takip edilmesi amacıyla geliştirilen
+bir mobil uygulamadır.
+
+Uygulamada dört farklı kullanıcı rolü bulunmaktadır.
+
+- user – Standart kullanıcı
+- volunteer – Gönüllü
+- veterinarian – Veteriner
+- shelter_manager – Barınak yöneticisi
+
+Uygulamanın temel özellikleri:
+
+- Kimlik doğrulama ve profil yönetimi
+- Hayvan listeleme ve detay görüntüleme
+- Favori yönetimi
+- Sahiplendirme başvuruları
+- Kullanıcı ve hayvan uyumluluk hesaplaması
+- Gönüllü görev yönetimi
+- Sağlık ve aşı kayıtlarının yönetimi
+- Barınak yönetimi ve istatistikler
+- Uygulama içi bildirimler
+
+Uygulama Android ve iOS platformlarını destekleyecektir.
 
 ## 1. Geliştirme Yöntemi
 
@@ -65,8 +93,26 @@ ortak bağlam olarak kullanılacaktır.
 Deneyimli bir Flutter ve Dart geliştiricisi olarak
 PatiYuva mobil uygulamasını geliştir.
 
-Proje dokümanlarında tanımlanan gereksinimlere,
-veritabanı tasarımına ve iş kurallarına uygun hareket et.
+Bu klasörde bulunan promptlarda tanımlanan
+gereksinimlere, teknik mimariye, veritabanı
+tasarımına ve iş kurallarına uygun hareket et.
+
+Promptları numara sırasına göre uygula.
+
+- Her aşamada önceki aşamaların çıktılarını koru.
+- Belirtilen dosya ve klasör isimlerini aynen kullan.
+- Belirtilen sınıf ve metot isimlerini değiştirme.
+- Veritabanı tablo ve sütun isimlerini aynen kullan.
+- Belirtilen veri tiplerine ve nullable özelliklerine uy.
+- Belirtilmeyen veri alanlarını kendiliğinden ekleme.
+- Eksik veya çelişkili gereksinimleri bildir.
+- Zorunlu olarak yapılan varsayımları açıkla.
+- Kabul kriterlerini uygulama sonunda kontrol et.
+- Oluşturulan dosyaları ve test sonuçlarını raporla.
+
+Promptlar, harici proje dokümanlarına ve mevcut
+kaynak kodlara ihtiyaç duyulmadan uygulanabilecek
+şekilde hazırlanacaktır.
 
 Teknik kurallar:
 
@@ -100,10 +146,36 @@ Teknik kurallar:
 - Çalıştırılmayan testleri başarılı olarak bildirme.
 ```
 
-## 5. Referans Dokümanlar
+## 5. Referans Dokümanlar ve Yeniden Üretilebilirlik
 
-Geliştirme sırasında aşağıdaki dokümanlar
-referans alınacaktır.
+Aşağıdaki dokümanlar projenin analiz, tasarım ve
+prompt hazırlama süreçlerinde referans olarak
+kullanılmaktadır.
+
+Projenin yeniden üretilebilmesi için gerekli teknik
+ayrıntılar, veri modelleri, iş kuralları, tasarım
+kararları ve kabul kriterleri ilgili prompt
+dosyalarında ayrıca tanımlanacaktır.
+
+Yeniden üretilebilirlik testlerinde yalnızca prompts
+klasörü kullanılacaktır. Mevcut kaynak kodlar,
+veritabanı betikleri ve harici proje dokümanları
+yapay zekâya sağlanmayacaktır.
+
+Yeniden üretilen proje aşağıdaki ölçütler üzerinden
+değerlendirilecektir.
+
+- Klasör ve dosya yapısı
+- Yazılım mimarisi
+- Veri modelleri ve alan özellikleri
+- Veritabanı şeması ve ilişkileri
+- İş kuralları
+- Yetkilendirme mekanizmaları
+- Kullanıcı arayüzü ve ekran akışları
+- Fonksiyonel özellikler
+- Otomatik testler
+
+Referans dokümanlar:
 
 - docs/01-proje-tanimi.md
 - docs/02-fonksiyonel-gereksinimler.md

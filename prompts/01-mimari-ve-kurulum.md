@@ -8,11 +8,29 @@ klasör yapısında geliştirilmesini sağlamak.
 
 ## Bağlam
 
-Aşağıdaki dokümanları referans al.
-
 - prompts/README.md
-- docs/01-proje-tanimi.md
-- docs/03-teknik-mimari.md
+
+Bu prompt, PatiYuva uygulamasının başlangıç projesini
+ve teknik mimarisini sıfırdan oluşturmak amacıyla
+hazırlanmıştır.
+
+Uygulama Flutter ve Dart kullanılarak Android ve iOS
+platformları için geliştirilecektir.
+
+Teknik mimari:
+
+- Arayüz: Flutter Material 3
+- Programlama dili: Dart
+- Durum yönetimi: ChangeNotifier
+- Veri erişimi: Repository Pattern
+- Backend: Supabase
+- Veritabanı: PostgreSQL
+- Kimlik doğrulama: Supabase Auth
+- Dosya depolama: Supabase Storage
+
+Bu aşamada yalnızca proje kurulumu ve temel klasör
+yapısı hazırlanacaktır. Diğer teknolojilerin
+entegrasyonu ilgili promptlarda gerçekleştirilecektir.
 
 ## İlgili Gereksinimler
 
@@ -26,7 +44,18 @@ Tüm modüllerin ortak teknik altyapısı.
 Flutter ve Dart kullanarak PatiYuva isimli mobil
 uygulamanın başlangıç projesini oluştur.
 
-Mevcut GitHub proje klasörü içerisinde çalış.
+Mevcut çalışma klasörü içerisinde sıfırdan bir
+Flutter projesi oluştur.
+
+Proje oluşturmak için aşağıdaki komutu kullan.
+
+flutter create --project-name patiyuva_mobile --platforms=android,ios .
+
+Çalışma klasörünün içerisinde ikinci bir proje
+klasörü oluşturma.
+
+Başka projelerin kaynak kodlarını inceleme veya
+kopyalama.
 
 Proje ayarları:
 
@@ -34,8 +63,9 @@ Proje ayarları:
 - Android ve iOS platformlarını desteklesin.
 - Material 3 kullan.
 - Null safety kurallarına uygun kod yaz.
-- Mevcut docs ve prompts klasörlerini koru.
-- Mevcut README.md dosyasının içeriğini koru.
+- Mevcut prompts klasörünü ve içeriğini koru.
+- Varsa mevcut dokümanları ve README.md
+  dosyasının içeriğini koru.
 - Varsayılan Flutter sayaç uygulamasını kaldır.
 - Uygulama başlığını PatiYuva olarak belirle.
 - Debug banner gösterilmesin.
@@ -53,8 +83,8 @@ Proje ayarları:
 
 ```text
 P-1.1 kapsamında oluşturulan Flutter projesini
-docs/03-teknik-mimari.md dokümanına uygun şekilde
-düzenle.
+katmanlı ve genişletilebilir bir mimariye uygun
+şekilde düzenle.
 
 lib klasörü altında aşağıdaki klasörleri oluştur.
 
@@ -67,13 +97,60 @@ lib klasörü altında aşağıdaki klasörleri oluştur.
 - utils
 - theme
 
-Her klasörün sorumluluğunu açıkla.
+Klasörlerin sorumlulukları aşağıdaki gibi olmalıdır.
 
-Henüz geliştirilmemiş modüller için gereksiz
-sınıflar veya örnek veriler oluşturma.
+models:
+Veritabanı tablolarını temsil eden Dart veri
+modellerini ve JSON dönüşümlerini içerir.
+
+screens:
+Uygulamanın kullanıcı arayüzü ekranlarını içerir.
+
+widgets:
+Birden fazla ekranda kullanılabilecek ortak
+arayüz bileşenlerini içerir.
+
+repositories:
+Supabase üzerinden gerçekleştirilen veri okuma,
+ekleme, güncelleme ve silme işlemlerini içerir.
+
+services:
+İş mantığına ilişkin servisleri ve uygulamanın
+ihtiyaç duyduğu yardımcı servisleri içerir.
+
+providers:
+ChangeNotifier kullanılarak ekranların durum
+yönetiminin gerçekleştirildiği sınıfları içerir.
+
+utils:
+Yardımcı fonksiyonları, doğrulama işlemlerini
+ve ortak araçları içerir.
+
+theme:
+Renk paletini, yazı stillerini ve uygulamanın
+ortak tema yapılandırmasını içerir.
+
+Mimari kurallar:
+
+- Arayüz, durum yönetimi ve veri erişimi
+  sorumluluklarını birbirinden ayır.
+- Ekranlarda doğrudan Supabase sorgusu çalıştırma.
+- Veritabanı işlemlerini Repository Pattern
+  kullanarak gerçekleştir.
+- Durum yönetimi için ChangeNotifier kullan.
+- Model sınıflarına arayüz kodu ekleme.
+- İş kurallarını widget sınıflarına yerleştirme.
+- Gereksiz mimari katmanlar oluşturma.
+- Dosya isimlerinde snake_case kullan.
+- Sınıf isimlerinde PascalCase kullan.
+- Değişken ve metot isimlerinde camelCase kullan.
+
+Bu aşamada yalnızca klasörleri oluştur.
+Henüz geliştirilmeyen modüller için örnek sınıflar,
+örnek veriler veya gereksiz bağımlılıklar ekleme.
 
 Boş klasörlerin Git tarafından takip edilebilmesi
-için gerektiğinde .gitkeep dosyası kullan.
+için .gitkeep dosyası oluştur.
 ```
 
 ### P-1.3 – Başlangıç ekranı ve kod düzeni
@@ -97,6 +174,20 @@ StartScreen isimli bir StatelessWidget oluştur.
   testini kaldır ve başlangıç ekranına uygun
   bir widget testi oluştur.
 - Renk ve tema özelleştirmesi yapma.
+- MaterialApp title değerini PatiYuva olarak ayarla.
+- debugShowCheckedModeBanner değerini false yap.
+- ThemeData içerisinde useMaterial3 değerini true yap.
+- StartScreen içerisinde sırasıyla Scaffold,
+  SafeArea, Center ve Text widgetlarını kullan.
+- Text widgetının içeriği yalnızca PatiYuva olsun.
+- Bu aşamada logo, görsel, buton, animasyon veya
+  navigasyon ekleme.
+- Widget testini test/widget_test.dart dosyasında
+  oluştur.
+- Widget testinde PatiYuvaApp sınıfını çalıştır.
+- PatiYuva metninin ekranda tam olarak bir kez
+  bulunduğunu doğrula.
+- Dart dosyalarını dart format ile biçimlendir.
 - Kodları flutter analyze ile kontrol et.
 - Widget testini flutter test ile çalıştır.
 ```
