@@ -692,6 +692,10 @@ SupabaseConfig sınıfını oluştur.
 - StartScreen ekranının görünümünü değiştirme.
 - Mevcut 26 model testi ve bir widget testini koru.
 - Kodları dart format ile biçimlendir.
+Android uygulamasının geliştirme ve yayın
+sürümlerinde Supabase servislerine erişebilmesi
+için android/app/src/main/AndroidManifest.xml
+dosyasına android.permission.INTERNET iznini ekle.
 ```
 
 ## Kabul Kriterleri
