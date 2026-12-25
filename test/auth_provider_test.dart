@@ -112,6 +112,10 @@ class FakeProfileRepository implements ProfileRepository {
 
   int updateCallCount = 0;
   int profileReadCount = 0;
+  int avatarUrlCallCount = 0;
+
+  String? lastAvatarPath;
+  bool failAvatarUrl = false;
 
   UserProfile profile = UserProfile(
     id: 'test-user-id',
@@ -174,6 +178,13 @@ class FakeProfileRepository implements ProfileRepository {
 
   @override
   Future<String> getAvatarUrl(String filePath) async {
+    avatarUrlCallCount++;
+    lastAvatarPath = filePath;
+
+    if (failAvatarUrl) {
+      throw Exception('Profil fotoğrafı yüklenemedi.');
+    }
+
     return 'https://example.com/$filePath';
   }
 }

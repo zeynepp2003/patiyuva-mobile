@@ -22,6 +22,12 @@ import 'package:patiyuva_mobile/widgets/primary_button.dart';
 
 import 'auth_provider_test.dart' show FakeAuthRepository, FakeProfileRepository;
 
+import 'package:patiyuva_mobile/screens/home/user_main_screen.dart';
+
+import 'animal_provider_test.dart' show FakeAnimalRepository;
+import 'animal_management_provider_test.dart'
+    show FakeManagementShelterRepository;
+
 void main() {
   late FakeAuthRepository authRepository;
   late FakeProfileRepository profileRepository;
@@ -43,7 +49,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.lightTheme,
-        home: AuthGate(authProvider: provider),
+        home: AuthGate(
+          authProvider: provider,
+          animalRepository: FakeAnimalRepository(),
+          shelterRepository: FakeManagementShelterRepository()..shelters = [],
+        ),
       ),
     );
 
@@ -71,7 +81,8 @@ void main() {
     authRepository.createSession();
 
     await openApp(tester);
-    await tapButton(tester, 'Profilim');
+
+    await tapButton(tester, 'Profil');
   }
 
   group('Giriş ekranı testleri', () {
@@ -130,7 +141,7 @@ void main() {
       await tapButton(tester, 'Giriş Yap');
 
       expect(find.byType(UserHomeScreen), findsOneWidget);
-      expect(find.text('Hoş geldin, Ayşe Yılmaz'), findsOneWidget);
+      expect(find.text('Merhaba, Ayşe!'), findsOneWidget);
       expect(find.byType(LoginScreen), findsNothing);
     });
   });
@@ -217,7 +228,7 @@ void main() {
 
   group('Rol bazlı yönlendirme testleri', () {
     final roleScreens = <String, Type>{
-      'user': UserHomeScreen,
+      'user': UserMainScreen,
       'volunteer': VolunteerHomeScreen,
       'veterinarian': VeterinarianHomeScreen,
       'shelter_manager': ShelterManagerHomeScreen,
@@ -261,13 +272,12 @@ void main() {
     });
 
     testWidgets('Çıkış sonrasında giriş ekranı gösterilmeli', (tester) async {
-      authRepository.createSession();
-
-      await openApp(tester);
+      await openProfile(tester);
 
       await tapButton(tester, 'Çıkış Yap');
 
       expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(UserMainScreen), findsNothing);
       expect(find.byType(UserHomeScreen), findsNothing);
       expect(provider.isAuthenticated, isFalse);
     });
@@ -418,7 +428,13 @@ void main() {
 
       await openApp(tester);
 
-      expect(find.byIcon(Icons.pets), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byTooltip('Profilim'),
+          matching: find.byIcon(Icons.pets_rounded),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('Ana ekrandaki profil ikonuna dokunulduğunda profil açılmalı', (
@@ -428,7 +444,8 @@ void main() {
 
       await openApp(tester);
 
-      await tester.tap(find.byIcon(Icons.pets));
+      await tester.tap(find.byTooltip('Profilim'));
+
       await tester.pumpAndSettle();
 
       expect(find.byType(ProfileScreen), findsOneWidget);
