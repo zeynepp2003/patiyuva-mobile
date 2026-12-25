@@ -1,15 +1,19 @@
-// P-1.1, P-1.3, P-3.5, P-4.2, P-5.7 - Uygulama başlangıcı
+// P-1.1, P-1.3, P-3.5, P-4.2, P-5.7, P-6.5
+// Uygulama başlangıcı ve bağımlılık yönetimi
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/supabase_config.dart';
 import 'providers/auth_provider.dart';
+import 'repositories/animal_repository.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/profile_repository.dart';
 import 'screens/auth/auth_gate.dart';
 import 'screens/start_screen.dart';
 import 'theme/app_theme.dart';
+import 'repositories/shelter_repository.dart';
+import 'repositories/animal_photo_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -53,6 +57,9 @@ class _AuthRoot extends StatefulWidget {
 
 class _AuthRootState extends State<_AuthRoot> {
   late final AuthProvider _authProvider;
+  late final AnimalRepository _animalRepository;
+  late final ShelterRepository _shelterRepository;
+  late final AnimalPhotoRepository _animalPhotoRepository;
 
   @override
   void initState() {
@@ -62,16 +69,29 @@ class _AuthRootState extends State<_AuthRoot> {
       AuthRepository(widget.client),
       ProfileRepository(widget.client),
     );
+
+    _animalRepository = AnimalRepository(widget.client);
+    _shelterRepository = ShelterRepository(widget.client);
+    _animalPhotoRepository = AnimalPhotoRepository(
+      widget.client,
+      _animalRepository,
+    );
   }
 
   @override
   void dispose() {
     _authProvider.dispose();
+
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return AuthGate(authProvider: _authProvider);
+    return AuthGate(
+      authProvider: _authProvider,
+      animalRepository: _animalRepository,
+      shelterRepository: _shelterRepository,
+      animalPhotoRepository: _animalPhotoRepository,
+    );
   }
 }

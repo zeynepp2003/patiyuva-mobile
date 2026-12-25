@@ -25,10 +25,10 @@ class ProfileScreen extends StatefulWidget {
   });
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
+  State<ProfileScreen> createState() => ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class ProfileScreenState extends State<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final _imagePicker = ImagePicker();
 
@@ -239,10 +239,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  Future<void> _handleBack() async {
-    if (widget.authProvider.isLoading || _isPickingImage) return;
+  Future<bool> canLeaveProfile() async {
+    if (!mounted) return false;
+
+    if (widget.authProvider.isLoading || _isPickingImage) {
+      return false;
+    }
+
+    if (_isConfirmingExit) return false;
 
     final canLeave = await _confirmDiscardChanges();
+
+    return mounted && canLeave;
+  }
+
+  Future<void> _handleBack() async {
+    final canLeave = await canLeaveProfile();
 
     if (!mounted || !canLeave) return;
 

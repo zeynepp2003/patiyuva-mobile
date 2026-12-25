@@ -1,22 +1,35 @@
-// P-5.7, P-5.8 - Oturum kontrolü ve rol bazlı yönlendirme
+// P-5.7, P-5.8, P-6.5
+// Oturum kontrolü ve rol bazlı yönlendirme
 
 import 'package:flutter/material.dart';
 
+import '../../providers/animal_provider.dart';
 import '../../providers/auth_provider.dart';
+import '../../repositories/animal_repository.dart';
 import '../../widgets/error_view.dart';
 import '../home/shelter_manager_home_screen.dart';
-import '../home/user_home_screen.dart';
+import '../home/user_main_screen.dart';
 import '../home/veterinarian_home_screen.dart';
 import '../home/volunteer_home_screen.dart';
+import '../profile/profile_screen.dart';
 import '../start_screen.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
-import '../profile/profile_screen.dart';
+import '../../repositories/shelter_repository.dart';
+import '../../repositories/animal_photo_repository.dart';
 
 class AuthGate extends StatefulWidget {
   final AuthProvider authProvider;
-
-  const AuthGate({super.key, required this.authProvider});
+  final AnimalRepository animalRepository;
+  final ShelterRepository shelterRepository;
+  final AnimalPhotoRepository? animalPhotoRepository;
+  const AuthGate({
+    super.key,
+    required this.authProvider,
+    required this.animalRepository,
+    required this.shelterRepository,
+    this.animalPhotoRepository,
+  });
 
   @override
   State<AuthGate> createState() => _AuthGateState();
@@ -32,6 +45,7 @@ class _AuthGateState extends State<AuthGate> {
     super.initState();
 
     widget.authProvider.addListener(_handleAuthChange);
+
     _initialize();
   }
 
@@ -84,6 +98,7 @@ class _AuthGateState extends State<AuthGate> {
   @override
   void dispose() {
     widget.authProvider.removeListener(_handleAuthChange);
+
     super.dispose();
   }
 
@@ -144,9 +159,11 @@ class _AuthGateState extends State<AuthGate> {
 
     switch (role.name) {
       case 'user':
-        return UserHomeScreen(
+        return _UserSession(
+          key: ValueKey(profile.id),
           authProvider: authProvider,
-          onProfile: _openProfile,
+          animalRepository: widget.animalRepository,
+          animalPhotoRepository: widget.animalPhotoRepository,
         );
 
       case 'volunteer':
@@ -163,7 +180,11 @@ class _AuthGateState extends State<AuthGate> {
 
       case 'shelter_manager':
         return ShelterManagerHomeScreen(
-          authProvider: authProvider,
+          key: ValueKey(profile.id),
+          authProvider: widget.authProvider,
+          animalRepository: widget.animalRepository,
+          shelterRepository: widget.shelterRepository,
+          animalPhotoRepository: widget.animalPhotoRepository,
           onProfile: _openProfile,
         );
 
@@ -183,16 +204,63 @@ class _AuthGateState extends State<AuthGate> {
                 onRetry: widget.authProvider.initialize,
               ),
             ),
+
             TextButton(
               onPressed: widget.authProvider.isLoading
                   ? null
                   : widget.authProvider.signOut,
               child: const Text('Çıkış Yap'),
             ),
+
             const SizedBox(height: 16),
           ],
         ),
       ),
+    );
+  }
+}
+
+// Standart kullanıcı oturumuna ait hayvan durum yönetimi
+
+class _UserSession extends StatefulWidget {
+  final AuthProvider authProvider;
+  final AnimalRepository animalRepository;
+  final AnimalPhotoRepository? animalPhotoRepository;
+
+  const _UserSession({
+    super.key,
+    required this.authProvider,
+    required this.animalRepository,
+    this.animalPhotoRepository,
+  });
+
+  @override
+  State<_UserSession> createState() => _UserSessionState();
+}
+
+class _UserSessionState extends State<_UserSession> {
+  late final AnimalProvider _animalProvider;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _animalProvider = AnimalProvider(widget.animalRepository);
+  }
+
+  @override
+  void dispose() {
+    _animalProvider.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return UserMainScreen(
+      authProvider: widget.authProvider,
+      animalProvider: _animalProvider,
+      animalPhotoRepository: widget.animalPhotoRepository,
     );
   }
 }
