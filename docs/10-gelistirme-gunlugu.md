@@ -362,3 +362,153 @@ sonuçları dokümante edildi.
 ### İlgili Commit
 
 - 1e5a414
+
+## 25-26 Aralık 2026 – P06 Hayvan Yönetimi
+
+### Gerçekleştirilen Çalışmalar
+
+- Hayvan veri erişim katmanı oluşturuldu.
+- Hayvan yaş hesaplama ve form doğrulama
+  yardımcı sınıfları geliştirildi.
+- ChangeNotifier tabanlı durum yönetimi oluşturuldu.
+- Kullanıcı ana sayfası ve alt navigasyon geliştirildi.
+- Hayvan keşfet, arama ve filtreleme ekranları oluşturuldu.
+- Hayvan detay ekranı ve fotoğraf galerisi geliştirildi.
+- Barınak yöneticisi ana ekranı oluşturuldu.
+- Barınak kapasitesi ve doluluk bilgileri gösterildi.
+- Hayvan ekleme ve düzenleme işlemleri gerçekleştirildi.
+- Hayvan bakım ihtiyaçları forma dahil edildi.
+- Fotoğraf yükleme, görüntüleme, ana fotoğraf
+  belirleme ve silme işlemleri geliştirildi.
+- Veri bütünlüğünü koruyan hayvan silme
+  işlemleri oluşturuldu.
+
+### Teknik Kararlar
+
+- Veri erişiminde Repository Pattern kullanıldı.
+- Durum yönetiminde ChangeNotifier tercih edildi.
+- Hayvan ve bakım bilgilerinin birlikte kaydedilmesi
+  için PostgreSQL fonksiyonları oluşturuldu.
+- Fotoğraflar için animal-photos isimli private
+  Supabase Storage bucket kullanıldı.
+- Fotoğraf erişiminde süreli imzalı URL kullanıldı.
+- Dosya adlarında UUID tercih edildi.
+- Fotoğraf boyutu 5 MB ile sınırlandırıldı.
+- JPEG ve PNG dosya biçimleri desteklendi.
+- Barınak bazlı yetkilendirme için RLS
+  politikaları oluşturuldu.
+- Sahiplendirilmiş ve ilişkili geçmiş kayıtları
+  bulunan hayvanların silinmesi engellendi.
+
+### Karşılaşılan Sorunlar ve Çözümler
+
+Bakım ihtiyaçları formunda ListTile bileşeninin
+arka plan ve dokunma efektleriyle ilgili Flutter
+hatası tespit edildi. Material bileşeni kullanılarak
+sorun giderildi.
+
+Fotoğraf testlerinde geçersiz Base64 verisi
+nedeniyle test yükleme hatası oluştu.
+Test verisi düzeltilerek sorun giderildi.
+
+Yüklenen hayvan fotoğraflarının yalnızca fotoğraf
+yönetimi ekranında görüntülendiği tespit edildi.
+İmzalı URL oluşturma mekanizması ilgili listeleme
+ve detay ekranlarına entegre edildi.
+
+### Otomatik Test Sonuçları
+
+- Flutter analyze sonucunda hata tespit edilmedi.
+- Proje genelinde 775 birim ve widget testi geçti.
+- Hayvan yönetimi entegrasyon testi geçti.
+- Hayvan keşfet entegrasyon testi geçti.
+- Git diff kontrolünde hata tespit edilmedi.
+
+### Manuel Test Sonuçları
+
+- Barınak yöneticisi hesabıyla giriş yapıldı.
+- Barınak bilgilerinin görüntülendiği doğrulandı.
+- Yeni hayvan kaydı oluşturuldu.
+- Hayvan bilgilerinin güncellendiği doğrulandı.
+- Kapasite ve boş yer bilgilerinin güncellendiği görüldü.
+- Hayvan fotoğrafı yükleme işlemi gerçekleştirildi.
+- Fotoğrafların kullanıcı ve yönetici ekranlarında
+  görüntülendiği doğrulandı.
+- Tam ekran fotoğraf görüntüleme kontrol edildi.
+
+### İlgili Commitler
+
+- 316ca86
+- b25238a
+- c1b54b1
+- 9288795
+- c8ed7aa
+- deb61d6
+- 0ef54e9
+- e0909a7
+
+## 26 Aralık 2026 – P06 Yeniden Üretilebilirlik Kontrolü
+
+### Testin Amacı
+
+Hazırlanan prompt dosyalarının bağımsız bir
+yapay zeka geliştirme aracına verilmesiyle
+projenin yeniden üretilebilirliğini değerlendirmek.
+
+### Uygulanan Yöntem
+
+- Orijinal projeden bağımsız bir çalışma
+  klasörü oluşturuldu.
+- P01-P06 prompt dosyaları kullanıldı.
+- Grok Build üzerinden yeniden üretim
+  denemesi gerçekleştirildi.
+- Üretilen kaynak kodlar ve proje yapısı incelendi.
+- Flutter analiz ve otomatik testleri çalıştırıldı.
+- Android emülatöründe arayüz ve kullanıcı
+  akışları karşılaştırıldı.
+
+### Yeniden Üretilen Projenin Test Sonuçları
+
+- Flutter analyze sonucunda hata tespit edilmedi.
+- 206 otomatik test geçti.
+- Uygulama Android emülatöründe çalıştırıldı.
+- Mevcut Supabase projesine bağlantı sağlandı.
+
+### Tespit Edilen Farklılıklar
+
+- Yönetici ana ekranının görsel tasarımında
+  farklılıklar gözlemlendi.
+- Hayvan kartlarının ve filtre bileşenlerinin
+  görsel ayrıntılarında farklılıklar bulundu.
+- Ana fotoğrafların bazı listeleme ekranlarında
+  görüntülenmediği tespit edildi.
+- Hayvan silme fonksiyonlarının dönüş tiplerinde
+  mevcut veritabanıyla uyumsuzluk belirlendi.
+- Bazı entegrasyon testlerinin boş bırakıldığı
+  ve çalıştırılmadan atlandığı görüldü.
+- SQL test dosyalarının çalıştırılabilir senaryolar
+  yerine açıklamalardan oluştuğu tespit edildi.
+
+### Prompt İyileştirmeleri
+
+- P-6.8 kapsamında yönetici ekranının görsel
+  kabul kriterleri detaylandırıldı.
+- P-6.10 kapsamında fotoğraf görüntüleme ve
+  ekranlar arası tutarlılık gereksinimleri genişletildi.
+- P-6.11 kapsamında PostgreSQL fonksiyonlarının
+  parametreleri ve dönüş tipleri açıkça tanımlandı.
+- P-6.12 kapsamında çalıştırılabilir entegrasyon
+  ve veritabanı testlerinin gereksinimleri detaylandırıldı.
+
+### Değerlendirme
+
+Yeniden üretim denemesinde temel mimarinin,
+veri modellerinin ve kullanıcı akışlarının önemli
+bir bölümünün oluşturulabildiği gözlemlendi.
+
+Tespit edilen farklılıklar doğrultusunda prompt
+dokümanı güncellendi.
+
+Güncellenen promptların yeniden üretilebilirlik
+sonuçları sonraki doğrulama çalışmasında
+değerlendirilecektir.
