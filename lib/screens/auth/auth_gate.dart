@@ -1,9 +1,13 @@
 // P-5.7, P-5.8, P-6.5
 // Oturum kontrolü ve rol bazlı yönlendirme
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../providers/animal_provider.dart';
+import '../../providers/favorite_provider.dart';
+import '../../repositories/favorite_repository.dart';
 import '../../providers/auth_provider.dart';
 import '../../repositories/animal_repository.dart';
 import '../../widgets/error_view.dart';
@@ -21,12 +25,14 @@ import '../../repositories/animal_photo_repository.dart';
 class AuthGate extends StatefulWidget {
   final AuthProvider authProvider;
   final AnimalRepository animalRepository;
+  final FavoriteRepository? favoriteRepository;
   final ShelterRepository shelterRepository;
   final AnimalPhotoRepository? animalPhotoRepository;
   const AuthGate({
     super.key,
     required this.authProvider,
     required this.animalRepository,
+    this.favoriteRepository,
     required this.shelterRepository,
     this.animalPhotoRepository,
   });
@@ -161,6 +167,7 @@ class _AuthGateState extends State<AuthGate> {
       case 'user':
         return _UserSession(
           key: ValueKey(profile.id),
+          favoriteRepository: widget.favoriteRepository,
           authProvider: authProvider,
           animalRepository: widget.animalRepository,
           animalPhotoRepository: widget.animalPhotoRepository,
@@ -225,12 +232,14 @@ class _AuthGateState extends State<AuthGate> {
 class _UserSession extends StatefulWidget {
   final AuthProvider authProvider;
   final AnimalRepository animalRepository;
+  final FavoriteRepository? favoriteRepository;
   final AnimalPhotoRepository? animalPhotoRepository;
 
   const _UserSession({
     super.key,
     required this.authProvider,
     required this.animalRepository,
+    this.favoriteRepository,
     this.animalPhotoRepository,
   });
 
@@ -241,16 +250,30 @@ class _UserSession extends StatefulWidget {
 class _UserSessionState extends State<_UserSession> {
   late final AnimalProvider _animalProvider;
 
+  // P-7.4 - Kullanıcı oturumuna ait favori yönetimi
+  FavoriteProvider? _favoriteProvider;
+
   @override
   void initState() {
     super.initState();
 
     _animalProvider = AnimalProvider(widget.animalRepository);
+
+    final repository = widget.favoriteRepository;
+
+    if (repository != null) {
+      final provider = FavoriteProvider(repository);
+
+      _favoriteProvider = provider;
+
+      unawaited(provider.initialize());
+    }
   }
 
   @override
   void dispose() {
     _animalProvider.dispose();
+    _favoriteProvider?.dispose();
 
     super.dispose();
   }
@@ -260,6 +283,7 @@ class _UserSessionState extends State<_UserSession> {
     return UserMainScreen(
       authProvider: widget.authProvider,
       animalProvider: _animalProvider,
+      favoriteProvider: _favoriteProvider,
       animalPhotoRepository: widget.animalPhotoRepository,
     );
   }

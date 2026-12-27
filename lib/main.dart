@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'config/supabase_config.dart';
 import 'providers/auth_provider.dart';
 import 'repositories/animal_repository.dart';
+import 'repositories/favorite_repository.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/profile_repository.dart';
 import 'screens/auth/auth_gate.dart';
@@ -58,6 +59,9 @@ class _AuthRoot extends StatefulWidget {
 class _AuthRootState extends State<_AuthRoot> {
   late final AuthProvider _authProvider;
   late final AnimalRepository _animalRepository;
+
+  // P-7.4 - Favori veri erişimi
+  late final FavoriteRepository _favoriteRepository;
   late final ShelterRepository _shelterRepository;
   late final AnimalPhotoRepository _animalPhotoRepository;
 
@@ -71,6 +75,8 @@ class _AuthRootState extends State<_AuthRoot> {
     );
 
     _animalRepository = AnimalRepository(widget.client);
+
+    _favoriteRepository = FavoriteRepository(widget.client);
     _shelterRepository = ShelterRepository(widget.client);
     _animalPhotoRepository = AnimalPhotoRepository(
       widget.client,
@@ -90,6 +96,7 @@ class _AuthRootState extends State<_AuthRoot> {
     return AuthGate(
       authProvider: _authProvider,
       animalRepository: _animalRepository,
+      favoriteRepository: _favoriteRepository,
       shelterRepository: _shelterRepository,
       animalPhotoRepository: _animalPhotoRepository,
     );

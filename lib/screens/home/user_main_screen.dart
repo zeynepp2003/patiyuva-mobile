@@ -3,25 +3,32 @@
 import 'package:flutter/material.dart';
 
 import '../../providers/animal_provider.dart';
+import '../../providers/favorite_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/user_bottom_navigation.dart';
+import '../../widgets/animal_card.dart';
 import '../animals/animal_detail_screen.dart';
 import '../animals/animal_explore_screen.dart';
 import '../profile/profile_screen.dart';
 import 'user_home_screen.dart';
+import '../favorites/favorites_screen.dart';
 import '../../repositories/animal_photo_repository.dart';
 import '../../widgets/animal_photo_url_builder.dart';
 
 class UserMainScreen extends StatefulWidget {
   final AuthProvider authProvider;
   final AnimalProvider animalProvider;
+
+  // P-7.4 - Ortak favori durum yönetimi
+  final FavoriteProvider? favoriteProvider;
   final AnimalPhotoRepository? animalPhotoRepository;
 
   const UserMainScreen({
     super.key,
     required this.authProvider,
     required this.animalProvider,
+    this.favoriteProvider,
     this.animalPhotoRepository,
   });
 
@@ -103,6 +110,8 @@ class _UserMainScreenState extends State<UserMainScreen> {
     });
   }
 
+  // P-7.4 - Hayvan detay ve favori bağlantısı
+
   void _openAnimalDetail(String animalId) {
     final id = animalId.trim();
 
@@ -110,13 +119,37 @@ class _UserMainScreenState extends State<UserMainScreen> {
 
     FocusScope.of(context).unfocus();
 
+    final favorites = widget.favoriteProvider;
+    final repository = widget.animalProvider.repository;
+    final photoRepository = widget.animalPhotoRepository;
+
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) {
-          return AnimalDetailScreen(
-            animalId: id,
-            repository: widget.animalProvider.repository,
-            animalPhotoRepository: widget.animalPhotoRepository,
+          if (favorites == null) {
+            return AnimalDetailScreen(
+              animalId: id,
+              repository: repository,
+              animalPhotoRepository: photoRepository,
+            );
+          }
+
+          return ListenableBuilder(
+            listenable: favorites,
+            builder: (context, child) {
+              return AnimalDetailScreen(
+                key: ValueKey(id),
+                animalId: id,
+                repository: repository,
+                animalPhotoRepository: photoRepository,
+                isFavorite: favorites.isFavorite(id),
+                isFavoriteLoading:
+                    favorites.isInitializing || favorites.isProcessing(id),
+                onFavoriteTap: (selectedId) {
+                  handleFavoriteToggle(context, favorites, selectedId);
+                },
+              );
+            },
           );
         },
       ),
@@ -211,6 +244,7 @@ class _UserMainScreenState extends State<UserMainScreen> {
         return UserHomeScreen(
           authProvider: widget.authProvider,
           animalProvider: widget.animalProvider,
+          favoriteProvider: widget.favoriteProvider,
           onProfile: _openProfile,
           onNotifications: _openNotifications,
           onStartTest: _openCompatibilityTest,
@@ -224,6 +258,7 @@ class _UserMainScreenState extends State<UserMainScreen> {
       case 1:
         return AnimalExploreScreen(
           animalProvider: widget.animalProvider,
+          favoriteProvider: widget.favoriteProvider,
           initialQuery: _exploreQuery,
           initialCategory: _exploreCategory,
           openFilters: _openFilters,
@@ -236,6 +271,18 @@ class _UserMainScreenState extends State<UserMainScreen> {
         );
 
       case 2:
+        final favorites = widget.favoriteProvider;
+
+        if (favorites != null) {
+          return FavoritesScreen(
+            favoriteProvider: favorites,
+            animalPhotoRepository: widget.animalPhotoRepository,
+            onAnimalTap: _openAnimalDetail,
+            onExplore: () {
+              _selectTab(1);
+            },
+          );
+        }
         return const _TemporaryTab(
           icon: Icons.favorite_outline_rounded,
           title: 'Favorilerim',
