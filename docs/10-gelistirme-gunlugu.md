@@ -512,3 +512,187 @@ dokümanı güncellendi.
 Güncellenen promptların yeniden üretilebilirlik
 sonuçları sonraki doğrulama çalışmasında
 değerlendirilecektir.
+
+## 27 Aralık 2026 – P07 Favoriler
+
+### Gerçekleştirilen Çalışmalar
+
+- Favoriler modülünün gereksinimleri ve kabul
+  kriterleri belirlendi.
+- Favori veri erişim katmanı oluşturuldu.
+- ChangeNotifier tabanlı favori durum yönetimi
+  geliştirildi.
+- Favorilere ekleme ve favorilerden çıkarma
+  işlemleri gerçekleştirildi.
+- Ana sayfa, keşfet ve hayvan detay ekranlarına
+  favori işlemleri entegre edildi.
+- Favorilerim ekranı oluşturuldu.
+- Favori sayısının dinamik olarak gösterilmesi sağlandı.
+- Favori hayvanların ana fotoğrafları görüntülendi.
+- Sayfalama ve aşağı çekerek yenileme özellikleri
+  geliştirildi.
+- Boş liste, yükleme ve hata durumları oluşturuldu.
+- Sahiplendirilmiş favori hayvanlar için durum
+  etiketi eklendi.
+- Kullanıcı oturumları arasında favori bilgilerinin
+  korunması sağlandı.
+
+### İlgili Gereksinimler
+
+- FR-13 – Favorilere hayvan ekleme
+- FR-14 – Favorilerden hayvan çıkarma
+- FR-15 – Favori hayvanları listeleme
+- FR-16 – Tekrarlanan favori kayıtlarını engelleme
+
+### Teknik Kararlar
+
+- Mevcut Favorite modeli ve favorites tablosu
+  kullanıldı.
+- Veri erişimi FavoriteRepository içerisinde
+  gerçekleştirildi.
+- Favori bilgilerinin merkezi yönetimi için
+  FavoriteProvider oluşturuldu.
+- Favori hayvan kimlikleri Set veri yapısında tutuldu.
+- Aynı hayvan üzerinde tekrarlanan işlemler
+  engellendi.
+- Farklı hayvanlar üzerinde eş zamanlı işlemler
+  desteklendi.
+- Kullanıcı oturumuna bağlı provider yaşam
+  döngüsü oluşturuldu.
+- Eski asenkron sorguların güncel verileri
+  değiştirmesi engellendi.
+- Favori listesinin sayfa boyutu 12 kayıt
+  olarak belirlendi.
+- Kartların görüntülenmesinde mevcut AnimalCard
+  bileşeni yeniden kullanıldı.
+- Fotoğraf erişimi için AnimalPhotoUrlBuilder
+  bileşeni kullanıldı.
+- Ekranlar arası durum tutarlılığı ortak
+  FavoriteProvider üzerinden sağlandı.
+
+### Veritabanı ve Yetkilendirme
+
+- Kullanıcıların yalnızca kendi favorilerini
+  yönetebilmesi sağlandı.
+- Kullanıcı kimliği auth.uid() üzerinden doğrulandı.
+- Tekrarlanan kayıtların engellenmesi için mevcut
+  UNIQUE (user_id, animal_id) kısıtı korundu.
+- Yalnızca available durumundaki hayvanların
+  favorilere eklenmesine izin verildi.
+- Önceden favorilere eklenen hayvanların
+  sahiplendirildikten sonra görüntülenebilmesi sağlandı.
+- Hayvan silindiğinde ilişkili favori kayıtlarının
+  kaldırılması doğrulandı.
+
+### Karşılaşılan Sorunlar ve Çözümler
+
+Favorilere ekleme işlemi sırasında PostgreSQL
+42P17 infinite recursion hatası alındı.
+
+animals_select ve favorites_insert_own
+politikaları arasındaki karşılıklı tablo
+erişiminin sonsuz özyinelemeye neden olduğu
+tespit edildi.
+
+Favori sahipliğini kontrol eden
+private.is_own_favorite fonksiyonu oluşturuldu.
+
+Fonksiyon SECURITY DEFINER olarak tanımlandı.
+Arama yolu sınırlandırıldı ve çalıştırma
+izinleri düzenlendi.
+
+Mevcut RLS korumaları devre dışı bırakılmadan
+sorun giderildi.
+
+Android emülatöründeki entegrasyon testlerinde
+görünür ekran alanının dışında kalan hayvan
+kartlarına erişim sorunu yaşandı.
+
+Kaydırılabilir alanlarda scrollUntilVisible
+kullanılarak ilgili karta erişim sağlandı.
+
+Arama temizleme işleminin doğrulanmasında
+mevcut arayüzdeki temizleme butonu kullanıldı.
+
+### Birim ve Widget Test Sonuçları
+
+- FavoriteRepository için 26 test geçti.
+- FavoriteProvider için 43 test geçti.
+- Favori ekran entegrasyonu için 16 test geçti.
+- Favorilerim ekranı için 24 test geçti.
+- İmzalı fotoğraf URL yönetimi için 10 test geçti.
+- P07 kapsamında 119 yeni test eklendi.
+- Proje genelinde 894 Flutter testi geçti.
+- Flutter analyze sonucunda hata ve uyarı
+  tespit edilmedi.
+
+### Entegrasyon Testleri
+
+Android 14 API 34 emülatöründe kontrollü
+test verileri ve gerçek uygulama ekranları
+kullanılarak aşağıdaki akışlar doğrulandı.
+
+- Ana sayfadan favorilere hayvan ekleme
+- Favorilerim ekranında ilgili hayvanı görüntüleme
+- Favorilerden hayvan detayına geçiş
+- Detay ekranından favoriyi kaldırma
+- Ana sayfadaki favori durumunun güncellenmesi
+- Keşfet ekranında arama ve filtreleme
+- Filtre değişikliklerinde favori durumunun korunması
+- Favorilerden çıkarma işleminin keşfet
+  ekranına yansıması
+
+Favoriler modülüne ait iki entegrasyon
+testi başarıyla tamamlandı.
+
+### Veritabanı Test Sonuçları
+
+Docker üzerinde PostgreSQL 17 kullanılarak
+bağımsız bir test ortamı oluşturuldu.
+
+Supabase kullanıcı rollerinin ve auth.uid()
+fonksiyonunun davranışı test ortamında
+taklit edildi.
+
+- 18 veritabanı tablosu doğrulandı.
+- 18 tabloda RLS etkinliği doğrulandı.
+- Hayvan ve favori tablolarına ait 7 erişim
+  politikası kontrol edildi.
+- 14 çalıştırılabilir SQL test senaryosu geçti.
+
+Yetkilendirme kontrolleri authenticated ve
+anon rolleri kullanılarak gerçekleştirildi.
+
+Test verileri işlem sonunda ROLLBACK
+ile geri alındı.
+
+Bağımsız PostgreSQL ortamındaki testler
+gerçek Supabase Auth ve Storage servislerini
+kapsamamaktadır.
+
+### Manuel Test Sonuçları
+
+- Standart kullanıcı hesabıyla giriş yapıldı.
+- Favorilere hayvan ekleme işlemi gerçekleştirildi.
+- Favorilerim ekranında kayıtlar görüntülendi.
+- Favorilerden çıkarma işlemi kontrol edildi.
+- Ekranlar arasındaki favori değişiklikleri
+  kontrol edildi.
+- Boş favori listesi görünümü incelendi.
+- Hayvanları Keşfet butonunun çalışması
+  kontrol edildi.
+
+### İlgili Test Senaryoları
+
+- TC-12 – Favorilere hayvan ekleme
+- TC-13 – Tekrarlanan favori kaydının engellenmesi
+- TC-14 – Favorilerden hayvan çıkarma
+
+### Değerlendirme
+
+Favoriler modülü mevcut uygulama mimarisi
+ve tasarım bileşenleriyle bütünleştirildi.
+
+Veri bütünlüğü, kullanıcı bazlı erişim,
+ekranlar arası durum tutarlılığı ve hata
+yönetimi farklı test seviyelerinde doğrulandı.
