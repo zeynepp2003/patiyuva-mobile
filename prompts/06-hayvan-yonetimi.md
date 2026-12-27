@@ -1103,9 +1103,52 @@ keşfet ekranına aktar.
 AnimalCard bileşenlerini kullanarak en fazla
 6 hayvan göster.
 
-- Telefonlarda iki sütun
-- Dar ekranlarda gerektiğinde tek sütun
-- Tabletlerde üç sütun
+Hayvan kartlarını telefonlarda varsayılan olarak
+yan yana iki sütunlu düzende göster.
+
+Normal telefon ekranlarında her satırda iki
+hayvan kartı bulunmalıdır.
+
+Kartları tek tek alt alta listeleme.
+
+SliverLayoutBuilder kullanarak kullanılabilir
+içerik genişliğini constraints.crossAxisExtent
+üzerinden belirle.
+
+Metin ölçeğini MediaQuery.textScalerOf(context)
+üzerinden 14 punto referans alınarak hesapla.
+
+Sütun sayısını aşağıdaki sırayla belirle.
+
+- Kullanılabilir genişlik 300 mantıksal pikselden
+  küçükse veya metin ölçeği 1.6 değerinden
+  büyükse tek sütun kullan.
+
+- Kullanılabilir genişlik en az 680 mantıksal
+  piksel ve metin ölçeği en fazla 1.3 ise
+  üç sütun kullan.
+
+- Diğer bütün durumlarda iki sütun kullan.
+
+SliverList, Row ve Expanded bileşenleriyle
+dinamik yüksekliğe sahip kart düzeni oluştur.
+
+Kartlar arasında yatay 12 ve dikey 16
+mantıksal piksel boşluk bırak.
+
+Her satırdaki kartların genişlikleri eşit olsun.
+
+Son satırda tek hayvan kaldığında kartın
+ekranın tamamına genişlemesini engelle.
+
+Normal metin ölçeğinde 360, 390 ve 400
+mantıksal piksel genişliğindeki telefonlarda
+iki kartın yan yana görüntülendiğini doğrula.
+
+Widget testlerinde ilk iki hayvan kartının
+aynı yatay satırda bulunduğunu ve farklı
+yatay konumlara sahip olduğunu kontrol et.
+
 - Yatay kart boşluğu 12
 - Dikey kart boşluğu 16
 
