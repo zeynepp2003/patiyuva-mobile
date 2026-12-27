@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/animal_card_data.dart';
+import '../providers/favorite_provider.dart';
 import '../theme/app_colors.dart';
 import '../utils/animal_age_helper.dart';
 
@@ -136,7 +137,7 @@ class AnimalCard extends StatelessWidget {
     final canTap =
         !isFavoriteLoading &&
         onFavoriteTap != null &&
-        data.animal.status == 'available';
+        (data.animal.status == 'available' || isFavorite);
 
     final String label;
 
@@ -337,6 +338,106 @@ class AnimalCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+// P-7.4 - Ortak favori işlem yönetimi
+
+Future<void> handleFavoriteToggle(
+  BuildContext context,
+  FavoriteProvider provider,
+  String animalId,
+) async {
+  if (provider.isProcessing(animalId)) return;
+
+  final messenger = ScaffoldMessenger.maybeOf(context);
+
+  if (!provider.isInitialized) {
+    await provider.initialize();
+
+    if (!context.mounted) return;
+
+    if (!provider.isInitialized) {
+      messenger?.hideCurrentSnackBar();
+
+      messenger?.showSnackBar(
+        SnackBar(
+          content: Text(provider.errorMessage ?? 'Favorileriniz yüklenemedi.'),
+        ),
+      );
+
+      return;
+    }
+  }
+
+  if (provider.isProcessing(animalId)) return;
+
+  final wasFavorite = provider.isFavorite(animalId);
+
+  final success = await provider.toggleFavorite(animalId);
+
+  if (!context.mounted) return;
+
+  final message = success
+      ? wasFavorite
+            ? 'Favorilerinden çıkarıldı.'
+            : 'Favorilerine eklendi.'
+      : provider.actionError ?? 'Favori işlemi gerçekleştirilemedi.';
+
+  messenger?.hideCurrentSnackBar();
+
+  messenger?.showSnackBar(
+    SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
+  );
+}
+
+// P-7.4 - Favori durumunu dinleyen hayvan kartı
+
+class FavoriteAnimalCard extends StatelessWidget {
+  final AnimalCardData data;
+  final String? imageUrl;
+  final VoidCallback onTap;
+  final FavoriteProvider? favoriteProvider;
+
+  const FavoriteAnimalCard({
+    super.key,
+    required this.data,
+    required this.onTap,
+    this.imageUrl,
+    this.favoriteProvider,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = favoriteProvider;
+    final id = data.animal.id;
+
+    if (provider == null) {
+      return AnimalCard(
+        key: ValueKey(id),
+        data: data,
+        imageUrl: imageUrl,
+        onTap: onTap,
+      );
+    }
+
+    return ListenableBuilder(
+      listenable: provider,
+      builder: (context, child) {
+        return AnimalCard(
+          key: ValueKey(id),
+          data: data,
+          imageUrl: imageUrl,
+          onTap: onTap,
+          isFavorite: provider.isFavorite(id),
+          isFavoriteLoading:
+              provider.isInitializing || provider.isProcessing(id),
+          onFavoriteTap: () {
+            handleFavoriteToggle(context, provider, id);
+          },
+        );
+      },
     );
   }
 }

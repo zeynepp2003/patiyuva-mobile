@@ -137,7 +137,7 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> {
 
     if (animal == null) return;
 
-    if (!_provider.isAvailable) {
+    if (!_provider.isAvailable && !widget.isFavorite) {
       _showInformation('Bu hayvan şu anda favorilere eklenemiyor.');
 
       return;

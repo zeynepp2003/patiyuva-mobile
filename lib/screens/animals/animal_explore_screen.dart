@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/animal_card_data.dart';
 import '../../providers/animal_provider.dart';
+import '../../providers/favorite_provider.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/animal_card.dart';
 import '../../widgets/animal_category_chip.dart';
@@ -14,6 +15,9 @@ import '../../widgets/loading_view.dart';
 
 class AnimalExploreScreen extends StatefulWidget {
   final AnimalProvider animalProvider;
+
+  // P-7.4 - Favori durum yönetimi
+  final FavoriteProvider? favoriteProvider;
 
   final String initialQuery;
   final AnimalCategory initialCategory;
@@ -28,6 +32,7 @@ class AnimalExploreScreen extends StatefulWidget {
   const AnimalExploreScreen({
     super.key,
     required this.animalProvider,
+    this.favoriteProvider,
     this.initialQuery = '',
     this.initialCategory = AnimalCategory.all,
     this.openFilters = false,
@@ -338,30 +343,26 @@ class _AnimalExploreScreenState extends State<AnimalExploreScreen> {
     return Row(
       children: [
         const Expanded(
-  child: Row(
-    children: [
-      Flexible(
-        child: Text(
-          'Keşfet',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  'Keşfet',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+
+              SizedBox(width: 10),
+
+              Icon(Icons.pets_rounded, size: 24, color: AppColors.primary),
+            ],
           ),
-          overflow: TextOverflow.ellipsis,
         ),
-      ),
-
-      SizedBox(width: 10),
-
-      Icon(
-        Icons.pets_rounded,
-        size: 24,
-        color: AppColors.primary,
-      ),
-    ],
-  ),
-),
 
         Material(
           color: AppColors.surface,
@@ -644,8 +645,9 @@ class _AnimalExploreScreenState extends State<AnimalExploreScreen> {
 
     final data = animals[index];
 
-    return AnimalCard(
-      key: ValueKey(data.animal.id),
+    return FavoriteAnimalCard(
+      key: ValueKey('favorite-card-${data.animal.id}'),
+      favoriteProvider: widget.favoriteProvider,
       data: data,
       imageUrl: widget.imageUrlBuilder?.call(data),
       onTap: () {

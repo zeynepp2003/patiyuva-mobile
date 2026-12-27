@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/animal_card_data.dart';
 import '../../providers/animal_provider.dart';
+import '../../providers/favorite_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/animal_card.dart';
@@ -22,6 +23,9 @@ typedef ExploreCallback = void Function(
 class UserHomeScreen extends StatefulWidget {
   final AuthProvider authProvider;
   final AnimalProvider animalProvider;
+
+  // P-7.4 - Favori durum yönetimi
+  final FavoriteProvider? favoriteProvider;
   final VoidCallback onProfile;
   final VoidCallback? onNotifications;
   final VoidCallback? onStartTest;
@@ -36,6 +40,7 @@ class UserHomeScreen extends StatefulWidget {
     required this.authProvider,
     required this.onProfile,
     required this.animalProvider,
+    this.favoriteProvider,
     this.onNotifications,
     this.onStartTest,
     this.onExplore,
@@ -602,8 +607,9 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
 
     final data = animals[index];
 
-    return AnimalCard(
-      key: ValueKey(data.animal.id),
+    return FavoriteAnimalCard(
+      key: ValueKey('favorite-card-${data.animal.id}'),
+      favoriteProvider: widget.favoriteProvider,
       data: data,
       imageUrl: widget.imageUrlBuilder?.call(data),
       onTap: () {
